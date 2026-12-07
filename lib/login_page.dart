@@ -36,8 +36,8 @@ class _LoginPageState extends State<LoginPage> {
     if (response.statusCode == 200) {
       final prefs = await SharedPreferences.getInstance();
       final responseBody = jsonDecode(response.body);
-      print('로그인 성공, 받은 토큰: ${responseBody['token']}');
-      prefs.setString('token', responseBody['token']);
+      await prefs.setString('token', responseBody['token']);
+      if (!context.mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => MainPage()),

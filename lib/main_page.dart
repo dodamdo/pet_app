@@ -6,6 +6,7 @@ import 'sales_calculation_page.dart';
 import 'reser_main.dart';
 import 'pet_add.dart';
 import 'kakao_login.dart';
+import 'login_page.dart';
 
 class MainPage extends StatefulWidget {
   @override
@@ -85,7 +86,8 @@ class MainContent extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsets.all(16.0),
-          child: Column(
+          child: SingleChildScrollView(
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(height: 100),
@@ -176,7 +178,20 @@ class MainContent extends StatelessWidget {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => KakaoLogin()));
                 },
               ),
+              CustomButton(
+                text: '로그아웃',
+                onPressed: () async {
+                  final prefs = await SharedPreferences.getInstance();
+                  await prefs.remove('token');
+                  if (!context.mounted) return;
+                  Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (_) => LoginPage()),
+                    (_) => false,
+                  );
+                },
+              ),
             ],
+            ),
           ),
         );
       },
